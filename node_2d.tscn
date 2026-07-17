@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b2k2upryh04lk"]
+
+[ext_resource type="Script" uid="uid://7v7scsooo0mj" path="res://color_rect.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://10cgk1cstr7j" path="res://uda_real_ball.gd" id="2_epypp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(2296, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ukcm0"]
+size = Vector2(2288, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(36.25, 35.25)
+
+[node name="Main" type="Node2D" unique_id=1177417550]
+
+[node name="player_paddle" type="ColorRect" parent="." unique_id=1773285571]
+offset_left = 41.0
+offset_top = 257.0
+offset_right = 70.0
+offset_bottom = 427.0
+color = Color(0.41284534, 0.78993493, 0.6431612, 1)
+script = ExtResource("1_wtcfe")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=851433154]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=1123060556]
+position = Vector2(1144, 122)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=772767456]
+position = Vector2(13, 668)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=305671635]
+position = Vector2(1134, -116)
+shape = SubResource("RectangleShape2D_ukcm0")
+
+[node name="UdaRealBall" type="CharacterBody2D" parent="." unique_id=1011603200]
+position = Vector2(-2, -2)
+script = ExtResource("2_epypp")
+
+[node name="ball" type="ColorRect" parent="UdaRealBall" unique_id=1478742124]
+offset_left = 148.0
+offset_top = 321.0
+offset_right = 184.0
+offset_bottom = 356.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UdaRealBall" unique_id=412936646]
+position = Vector2(163, 341)
+shape = SubResource("RectangleShape2D_epypp")
